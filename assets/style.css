@@ -199,7 +199,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .straub__logo{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:600;font-size:20px;letter-spacing:.01em}
 .straub__top{display:grid;grid-template-columns:200px 1fr 200px;gap:20px;margin-top:26px;align-items:start}
 .stat{margin-bottom:34px}
-.stat .n{font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.stat .n{font-size:40px;font-weight:400;letter-spacing:-.03em;line-height:1}
 .stat .l{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.45;max-width:130px}
 .stats-r{text-align:right}
 .stats-r .l{margin-left:auto}
@@ -220,7 +220,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip:hover{transform:translateY(-3px)}
 .chip.active{background:var(--red);color:#fff}
 .less{position:absolute;z-index:3;right:16px;bottom:16px;width:180px;height:200px;padding:20px;border-radius:18px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.12)}
-.less .n{font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.less .n{font-size:32px;font-weight:400;letter-spacing:-.03em;line-height:1}
 .less p{margin-top:12px;font-size:10.5px;color:var(--muted);line-height:1.5}
 .less .clock{position:absolute;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff}
 .less .clock svg .hand{transform-origin:12px 12px;animation:spin 6s linear infinite}
