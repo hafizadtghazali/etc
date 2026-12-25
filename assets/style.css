@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand__logo{width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .brand__logo img{width:26px}
 .brand__name{font-weight:600;font-size:15px;line-height:1.1;letter-spacing:-.01em}
-.brand__sub{font-size:7.5px;letter-spacing:.22em;opacity:.75;margin-top:3px;font-weight:500;line-height:8px;}
+.brand__sub{font-size:7.5px;letter-spacing:.22em;opacity:.75;margin-top:3px;font-weight:500}
 .menu{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .menu > li{list-style:none;position:relative}
 .menu__link{display:flex;align-items:center;gap:6px;height:30px;padding:0 16px;border-radius:999px;font-size:12px;font-weight:500;color:rgba(255,255,255,.85);background:rgba(255,255,255,.08);transition:background .3s,color .3s}
@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo-item.straub-logo{font-style:italic;font-weight:700;font-size:18px;letter-spacing:-.02em}
 
 /* ================= LEGACY ================= */
-.legacy{background:var(--bg);padding:60px 0 90px}
+.legacy{background:var(--bg);padding:96px 0 96px}
 .legacy h2{margin-top:30px;font-weight:500;font-size:clamp(30px,3.6vw,40px);line-height:1.22;letter-spacing:-.03em;max-width:880px}
 .legacy h2 .w{color:#a6b3c4;transition:color .5s ease}
 .legacy h2 .w.lit{color:var(--ink)}
@@ -589,6 +589,116 @@ fieldset.f-field{border:0;padding:0;margin:0;min-width:0}
 /* ETC (ATS) logo in the Products dropdown */
 .submenu .ic img.ats-logo{width:28px;height:auto}
 
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important}
+/* =====================================================================
+   SPLIT-SCREEN HERO (home): simulator servicing | STRAUB distributor
+   ===================================================================== */
+.hero--split{display:flex;height:100vh;min-height:760px;max-height:940px}
+.hero--split::before{display:none}
+.half{position:relative;isolation:isolate;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;overflow:hidden;
+  padding:0 60px 80px max(60px,calc((100vw - 1200px) / 2));transition:flex-grow .8s var(--ease)}
+.half--str{padding:0 max(60px,calc((100vw - 1200px) / 2)) 80px 60px;background:#1c2026}
+.half__bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.half--sim::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,36,66,.5) 0%,rgba(14,36,66,.72) 45%,rgba(14,36,66,.94) 80%)}
+.half--str .half__bg{filter:blur(10px) saturate(.9);opacity:.9}
+.half--str::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,24,28,.3) 0%,rgba(24,24,28,.6) 50%,rgba(24,24,28,.92) 82%)}
+.half__glow{position:absolute;z-index:-1;right:6%;top:10%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.half__prod{position:absolute;z-index:0;right:16%;top:20%;width:36%;max-width:260px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:halfFloat 6s ease-in-out infinite}
+@keyframes halfFloat{50%{transform:translateY(-12px) rotate(2deg)}}
+.half__num{position:absolute;top:128px;left:max(60px,calc((100vw - 1200px) / 2));font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.half--str .half__num{left:60px}
+.half__divider{position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.18)}
+.half__copy{max-width:540px}
+.half__top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.half__top .straub-svg{height:22px;width:auto}
+.half--str .straub-svg .sl-word{fill:#fff}
+.badge-sd{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:500;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.badge-sd i{width:6px;height:6px;border-radius:50%;background:#ff3b3b}
+.half h2{margin-top:16px;font-size:44px;line-height:52px;font-weight:500;letter-spacing:-.03em}
+.half h2 .serif{font-size:48px}
+.half p{margin-top:16px;max-width:440px;font-size:16px;line-height:24px;color:rgba(255,255,255,.86)}
+.half .btn-red,.btn-light{margin-top:28px;height:48px;padding:0 24px;font-size:14px}
+.btn-light{display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500;transition:transform .3s var(--ease),box-shadow .3s}
+.btn-light:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.btn-light svg{transition:transform .3s var(--ease)}
+.btn-light:hover svg{transform:translate(2px,-2px)}
+@media (hover:hover) and (min-width:861px){
+  .hero--split:hover .half{flex-grow:.86}
+  .hero--split .half:hover{flex-grow:1.14}
+  .half:hover .half__bg{transform:scale(1.12)}
+}
+@media (max-width:860px){
+  .hero--split{flex-direction:column;height:auto;min-height:0;max-height:none}
+  .half,.half--str{padding:0 20px 48px;min-height:560px}
+  .half--sim{padding-top:150px;min-height:640px}
+  .half__num,.half--str .half__num{left:20px;top:104px}
+  .half--str .half__num{top:32px}
+  .half__divider{display:none}
+  .half__prod{top:48px;right:8%;width:34%}
+  .half--str{min-height:680px}
+}
+@media (prefers-reduced-motion:reduce){.half__prod{animation:none}}
+
+/* =====================================================================
+   ROTATING-SLIDES HERO (home): slide 1 simulators, slide 2 STRAUB
+   ===================================================================== */
+.hero--slides{height:100vh;min-height:760px;max-height:940px;background:#14181e}
+.hero--slides::before{display:none}
+.slide{position:absolute;inset:0;isolation:isolate;display:flex;align-items:center;padding-bottom:96px;opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 1s}
+.slide.is-on{opacity:1;visibility:visible}
+.slide__bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.1);transition:transform 8s linear}
+.slide.is-on .slide__bg{transform:scale(1.02)}
+.slide--sim::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,36,66,.96) 0%,rgba(16,40,72,.82) 40%,rgba(22,48,84,.45) 100%),linear-gradient(0deg,rgba(14,36,66,.85) 0%,rgba(14,36,66,0) 35%)}
+.slide--str{background:#15181d}
+.slide--str .slide__bg{filter:blur(12px) saturate(.9);opacity:.85}
+.slide--str::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,22,26,.95) 0%,rgba(20,22,26,.75) 45%,rgba(20,22,26,.25) 100%),linear-gradient(0deg,rgba(20,22,26,.85) 0%,rgba(20,22,26,0) 35%)}
+.slide__glow{position:absolute;z-index:-1;right:2%;top:46%;width:min(52vw,640px);aspect-ratio:1;transform:translateY(-55%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,0))}
+.slide__prod{position:absolute;z-index:0;right:max(60px,calc((100vw - 1200px) / 2 + 40px));top:44%;width:min(26vw,340px);transform:translateY(-45%) rotate(-4deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));opacity:0;transition:opacity 1s .3s,transform 1.2s .3s var(--ease)}
+.slide.is-on .slide__prod{opacity:1;transform:translateY(-50%) rotate(-4deg)}
+.slide__copy{max-width:760px}
+.slide__copy > *{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.slide.is-on .slide__copy > *{opacity:1;transform:none}
+.slide.is-on .slide__copy > :nth-child(2){transition-delay:.1s}
+.slide.is-on .slide__copy > :nth-child(3){transition-delay:.2s}
+.slide.is-on .slide__copy > :nth-child(4){transition-delay:.3s}
+.slide__top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.slide__top .straub-svg{height:24px;width:auto}
+.slide--str .straub-svg .sl-word{fill:#fff}
+.slide h2{margin-top:16px;font-size:60px;line-height:64px;font-weight:500;letter-spacing:-.035em}
+.slide h2 .serif{font-size:64px}
+.slide--sim h2{max-width:720px}
+.slide--str h2{max-width:640px}
+.slide p{margin-top:20px;max-width:480px;font-size:16px;line-height:24px;color:rgba(255,255,255,.86)}
+.slide .btn-red,.slide .btn-light{margin-top:32px;height:48px;padding:0 24px;font-size:14px}
+.slide-tabs{position:absolute;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.16)}
+.slide-tab{position:relative;display:flex;align-items:center;gap:16px;height:96px;padding:0 40px 0 max(60px,calc((100vw - 1200px) / 2));text-align:left;color:rgba(255,255,255,.6);transition:color .3s,background .3s}
+.slide-tab + .slide-tab{padding-left:40px;border-left:1px solid rgba(255,255,255,.16)}
+.slide-tab:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.85)}
+.slide-tab[aria-selected="true"]{color:#fff}
+.slide-tab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.slide-tab__bar{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--red)}
+.slide-tab[aria-selected="true"] .slide-tab__bar{animation:slideBar var(--slide-ms,7000ms) linear forwards}
+.hero--slides.is-paused .slide-tab__bar{animation-play-state:paused}
+@keyframes slideBar{to{width:100%}}
+.slide-tab__thumb{width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;background:#fff;display:grid;place-items:center}
+.slide-tab__thumb img{width:100%;height:100%;object-fit:cover}
+.slide-tab__thumb .straub-badge{width:32px;height:auto}
+.slide-tab small{display:block;font-size:12px;line-height:16px;letter-spacing:.16em}
+.slide-tab b{display:block;font-size:16px;line-height:24px;font-weight:500}
+.slide-tab em{display:block;font-style:normal;font-size:12px;line-height:16px;opacity:.7}
+@media (max-width:860px){
+  .hero--slides{height:auto;min-height:0;max-height:none}
+  .slides{position:relative;height:760px}
+  .slide{align-items:flex-start;padding:150px 0 0}
+  .slide__prod{width:44vw;right:6%;top:auto;bottom:40px;transform:rotate(-4deg)}
+  .slide.is-on .slide__prod{transform:rotate(-4deg)}
+  .slide__glow{top:auto;bottom:-10%;transform:none;width:80vw}
+  .slide-tabs{position:relative}
+  .slide-tab,.slide-tab + .slide-tab{height:auto;min-height:88px;padding:16px 20px}
+  .slide-tab__thumb,.slide-tab em{display:none}
+}
+@media (prefers-reduced-motion:reduce){.slide-tab__bar{display:none}}
+
 /* =====================================================================
    TYPE GRID (8-point system, 4px half-steps)
    Desktop keeps the original sizes, each snapped to the nearest step;
@@ -709,6 +819,19 @@ fieldset.f-field{border:0;padding:0;margin:0;min-width:0}
 .map__card p{font-size:12px;line-height:20px}
 .map__card a{font-size:12px;line-height:20px}
 .f-field .f-check{font-size:12px;line-height:20px}
+.half__num{font-size:12px;line-height:20px}
+.badge-sd{font-size:12px;line-height:20px}
+.half h2{font-size:44px;line-height:52px}
+.half h2 .serif{font-size:48px}
+.half p{font-size:16px;line-height:24px}
+.half .btn-red,.btn-light{font-size:16px;line-height:24px}
+.slide h2{font-size:60px;line-height:64px}
+.slide h2 .serif{font-size:64px}
+.slide p{font-size:16px;line-height:24px}
+.slide .btn-red,.slide .btn-light{font-size:16px;line-height:24px}
+.slide-tab small{font-size:12px;line-height:20px}
+.slide-tab b{font-size:16px;line-height:24px}
+.slide-tab em{font-size:12px;line-height:20px}
 body{line-height:24px}
 
 /* Tablets (768–1023px): large headings step down, still on the grid */
@@ -721,6 +844,13 @@ body{line-height:24px}
   .cta h2{font-size:36px;line-height:44px}
   .cta h2 .serif{font-size:40px}
   .faq h2{white-space:normal}
+  .half,.half--str{padding-left:40px;padding-right:40px}
+  .half__num,.half--str .half__num{left:40px}
+  .slide h2{font-size:48px;line-height:56px}
+  .slide h2 .serif{font-size:52px}
+  .slide-tab,.slide-tab + .slide-tab{padding-left:40px}
+  .half h2{font-size:32px;line-height:40px}
+  .half h2 .serif{font-size:36px}
 }
 
 /* Desktop & tablet body text: 14px (labels and captions stay 12px) */
@@ -772,6 +902,16 @@ body{line-height:24px}
   .chip{width:auto;min-width:72px;height:auto;min-height:64px;padding:8px 12px}
   .div-card{width:auto;left:16px;right:16px}
   .lead-grid,.foot__grid{grid-template-columns:1fr}
+  .half h2{font-size:28px;line-height:36px}
+  .half h2 .serif{font-size:1em}
+  .half p{font-size:16px;line-height:24px}
+  .half .btn-red,.btn-light{font-size:16px;line-height:24px}
+  .half__num,.badge-sd{font-size:12px;line-height:16px}
+  .slide h2{font-size:32px;line-height:40px}
+  .slide h2 .serif{font-size:1em}
+  .slide p,.slide-tab b{font-size:16px;line-height:24px}
+  .slide .btn-red,.slide .btn-light{font-size:16px;line-height:24px}
+  .slide-tab small{font-size:12px;line-height:16px}
 }
 
 .vm h6{flex:none;min-width:0}
