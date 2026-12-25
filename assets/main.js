@@ -72,6 +72,41 @@
     figs.forEach(el => io.observe(el));
   })();
 
+
+  /* ---------- rotating-slides banner ---------- */
+  (function () {
+    const hero = document.querySelector('.hero--slides');
+    if (!hero) return;
+    const slides = [...hero.querySelectorAll('.slide')], tabs = [...hero.querySelectorAll('.slide-tab')];
+    if (slides.length < 2) return;
+    const ms = parseInt(hero.dataset.interval, 10) || 7000;
+    hero.style.setProperty('--slide-ms', ms + 'ms');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = null, paused = false;
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => { const on = k === cur; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.querySelectorAll('a,button').forEach(el => el.tabIndex = on ? 0 : -1); });
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); t.tabIndex = k === cur ? 0 : -1;
+        const bar = t.querySelector('.slide-tab__bar'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } });
+    }
+    function start() { stop(); if (reduce || paused) return; timer = setTimeout(() => { show(cur + 1); start(); }, ms); }
+    function stop() { clearTimeout(timer); timer = null; }
+    function pause(p) { paused = p; hero.classList.toggle('is-paused', p); if (p) { stop(); } else { start(); } }
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => { show(k); start(); });
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; show(n); tabs[n].focus(); start(); }
+      });
+    });
+    hero.addEventListener('mouseenter', () => pause(true));
+    hero.addEventListener('mouseleave', () => pause(false));
+    hero.addEventListener('focusin', () => pause(true));
+    hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) pause(false); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (!paused) start(); });
+    if (reduce) hero.classList.add('is-paused');
+    show(0); start();
+  })();
+
   /* ---------- accordions (scope + FAQ) ---------- */
   function accordion(sel){
     const items=$$(sel);
